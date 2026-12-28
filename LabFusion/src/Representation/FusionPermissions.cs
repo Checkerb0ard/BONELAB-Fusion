@@ -43,7 +43,7 @@ public static class FusionPermissions
         LocalPlayer.Metadata.PermissionLevel.SetValue(permissionLevel);
     }
 
-    public static void FetchPermissionLevel(ulong longId, out PermissionLevel level, out Color color)
+    public static void FetchPermissionLevel(string longId, out PermissionLevel level, out Color color)
     {
         level = PermissionLevel.DEFAULT;
         color = Color.white;
@@ -82,7 +82,7 @@ public static class FusionPermissions
         }
     }
 
-    public static void TrySetPermission(ulong longId, string username, PermissionLevel level)
+    public static void TrySetPermission(string longId, string username, PermissionLevel level)
     {
         // Set in file
         PermissionList.SetPermission(longId, username, level);

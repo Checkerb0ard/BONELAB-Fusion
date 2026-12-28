@@ -57,7 +57,7 @@ public static class BanManager
         WriteFile();
     }
 
-    public static void Pardon(ulong longId)
+    public static void Pardon(string longId)
     {
         BanList.Bans.RemoveAll((info) => info.Player.PlatformID == longId);
 

@@ -13,14 +13,14 @@ namespace LabFusion.Network;
 
 public class ConnectionRequestData : INetSerializable
 {
-    public ulong BackupPlatformID;
+    public string BackupPlatformID;
     public Version Version;
     public string AvatarBarcode;
     public SerializedAvatarStats AvatarStats;
     public Dictionary<string, string> InitialMetadata;
     public List<string> InitialEquippedItems;
 
-    public int? GetSize() => sizeof(ulong) + Version.GetSize() + AvatarBarcode.GetSize() + SerializedAvatarStats.Size + InitialMetadata.GetSize() + InitialEquippedItems.GetSize();
+    public int? GetSize() => BackupPlatformID.GetSize() + Version.GetSize() + AvatarBarcode.GetSize() + SerializedAvatarStats.Size + InitialMetadata.GetSize() + InitialEquippedItems.GetSize();
 
     public bool IsValid { get; private set; } = true;
 
@@ -43,7 +43,7 @@ public class ConnectionRequestData : INetSerializable
         }
     }
 
-    public static ConnectionRequestData Create(ulong longId, Version version, string avatarBarcode, SerializedAvatarStats stats)
+    public static ConnectionRequestData Create(string longId, Version version, string avatarBarcode, SerializedAvatarStats stats)
     {
         LocalPlayer.InvokeApplyInitialMetadata();
 
@@ -69,7 +69,7 @@ public class ConnectionRequestMessage : NativeMessageHandler
     {
         var data = received.ReadData<ConnectionRequestData>();
 
-        ulong platformID = received.PlatformID ?? data.BackupPlatformID;
+        string platformID = received.PlatformID ?? data.BackupPlatformID;
 
         var newSmallId = PlayerIDManager.GetUniquePlayerID();
 
@@ -175,7 +175,7 @@ public class ConnectionRequestMessage : NativeMessageHandler
         OnConnectionAllowed(playerId, platformID, data);
     }
 
-    private static void OnConnectionAllowed(PlayerID playerID, ulong platformID, ConnectionRequestData data)
+    private static void OnConnectionAllowed(PlayerID playerID, string platformID, ConnectionRequestData data)
     {
         // Reserve the player's smallID so that other players don't steal it
         PlayerIDManager.ReserveSmallID(playerID.SmallID);

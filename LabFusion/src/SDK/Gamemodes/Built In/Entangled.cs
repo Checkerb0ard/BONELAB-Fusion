@@ -335,9 +335,9 @@ public class Entangled : Gamemode
 
     protected PlayerID GetPartner(PlayerID id)
     {
-        if (Metadata.TryGetMetadata(GetPartnerKey(id), out var value) && ulong.TryParse(value, out var other))
+        if (Metadata.TryGetMetadata(GetPartnerKey(id), out var value))
         {
-            return PlayerIDManager.GetPlayerID(other);
+            return PlayerIDManager.GetPlayerID(value);
         }
 
         return null;
@@ -389,22 +389,22 @@ public class Entangled : Gamemode
         // Check if we are being assigned a partner
         if (GetPartnerKey(PlayerIDManager.LocalID) == key)
         {
-            if (value == "-1")
+            if (value == "")
             {
                 OnReceivePartner(null);
             }
-            else if (ulong.TryParse(value, out var partnerId))
+            else
             {
-                OnReceivePartner(PlayerIDManager.GetPlayerID(partnerId));
+                OnReceivePartner(PlayerIDManager.GetPlayerID(value));
             }
         }
-        else if (value != "-1" && key.StartsWith(PlayerPartnerKey))
+        else if (value != "" && key.StartsWith(PlayerPartnerKey))
         {
             var id = GetPlayerId(key);
 
-            if (id != null && ulong.TryParse(value, out var partnerId))
+            if (id != null)
             {
-                _tethers.Add(new EntangledTether(id, PlayerIDManager.GetPlayerID(partnerId)));
+                _tethers.Add(new EntangledTether(id, PlayerIDManager.GetPlayerID(value)));
             }
         }
     }

@@ -118,7 +118,7 @@ public static class InternalServerHelpers
     /// Cleans up a single user after they have left.
     /// </summary>
     /// <param name="longId"></param>
-    public static void OnPlayerLeft(ulong longId)
+    public static void OnPlayerLeft(string longId)
     {
         var playerId = PlayerIDManager.GetPlayerID(longId);
 

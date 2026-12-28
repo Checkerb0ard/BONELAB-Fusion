@@ -65,7 +65,7 @@ public static class NetworkHelper
     /// </summary>
     /// <param name="userId"></param>
     /// <returns></returns>
-    public static bool IsFriend(ulong userId)
+    public static bool IsFriend(string userId)
     {
         if (NetworkLayerManager.Layer != null)
             return NetworkLayerManager.Layer.IsFriend(userId);
@@ -137,7 +137,7 @@ public static class NetworkHelper
     /// </summary>
     /// <param name="longID"></param>
     /// <returns></returns>
-    public static bool IsBanned(ulong longID)
+    public static bool IsBanned(string longID)
     {
         // Check if the user is a master
         if (MasterPermissionsManager.IsMaster(longID))
@@ -159,7 +159,7 @@ public static class NetworkHelper
     /// Pardons a user from the ban list.
     /// </summary>
     /// <param name="longId"></param>
-    public static void PardonUser(ulong longId)
+    public static void PardonUser(string longId)
     {
         BanManager.Pardon(longId);
     }
