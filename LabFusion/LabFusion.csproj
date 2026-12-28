@@ -8,12 +8,12 @@
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
-    <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
+    <DefineConstants>TRACE;MELONLOADER;EOS_PLATFORM_WINDOWS_64</DefineConstants>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
-    <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
+    <DefineConstants>TRACE;MELONLOADER;EOS_PLATFORM_WINDOWS_64</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
@@ -104,6 +104,10 @@
     <None Remove="FusionHelper\Steamworks\**" />
     <None Remove="src\Data\Containers\Levels\**" />
     <None Remove="src\Data\Interfaces\**" />
+    <None Remove="dependencies\resources\lib\x86_64\EOSSDK-Win64-Shipping.dll" />
+    <EmbeddedResource Include="dependencies\resources\lib\x86_64\EOSSDK-Win64-Shipping.dll" />
+    <None Remove="dependencies\resources\lib\arm64\libEOSSDK.so" />
+    <EmbeddedResource Include="dependencies\resources\lib\arm64\libEOSSDK.so" />
   </ItemGroup>
 
   <ItemGroup>
@@ -302,7 +306,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="dependencies\resources\lib\x86_64\steam_api64.dll" />
     <EmbeddedResource Include="dependencies\resources\text\credits\raw_credits_01.txt" />
     <EmbeddedResource Include="dependencies\resources\text\credits\raw_credits_02.txt" />
     <EmbeddedResource Include="dependencies\resources\text\credits\raw_credits_03.txt" />
