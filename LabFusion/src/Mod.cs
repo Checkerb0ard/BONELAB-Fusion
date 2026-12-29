@@ -83,7 +83,7 @@ public class FusionMod : MelonMod
         PersistentData.OnPathInitialize();
         
         // Load APIs
-        SteamAPILoader.OnLoadSteamAPI();
+        EOSSDKLoader.OnLoadEOSSDK();
 
         // Initialize data and hooks
         PDController.OnInitializeMelon();
@@ -198,9 +198,6 @@ public class FusionMod : MelonMod
 
         // Undo game changes
         PlayerAdditionsHelper.OnDeinitializeMelon();
-
-        // Free APIs
-        SteamAPILoader.OnFreeSteamAPI();
     }
 
     public override void OnPreferencesLoaded()
